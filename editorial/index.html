@@ -32,7 +32,7 @@ h1,h2,h3{font-family:var(--lat);font-weight:800;letter-spacing:.01em;line-height
 
 /* point colour + pointer only on things that move the page: menu, project row, scroll/top links, e-mail */
 .sel{cursor:pointer;transition:color .2s ease}
-.sel:hover,.sel:focus-visible,header .sel.on,#mail.on{color:var(--pt);outline:none}
+.sel:hover,.sel:focus-visible{color:var(--pt);outline:none}
 .sel:hover .cap,.sel:hover .kr,.sel:hover .pts,.sel:hover p,.sel:hover dd,.sel:hover td,.sel:hover h4,.sel:hover .no{color:var(--pt)}
 
 /* header */
@@ -429,7 +429,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
  document.addEventListener('click',e=>{
   const el=e.target.closest('.sel');if(!el)return;
   const g=el.dataset.g;
-  if(g==='nav'||el.id==='mail'){document.querySelectorAll('.sel[data-g="'+g+'"]').forEach(x=>{if(x!==el)x.classList.remove('on')});el.classList.add('on')}
   if(el.dataset.go)toggleProj(el,el.dataset.go);
   if(el.dataset.soon){const c=el.querySelector('.go');el.dataset.shown=el.dataset.shown?'':'1';c.innerHTML=el.dataset.shown?'<span class="soon">COMING SOON</span>':''}
  });
@@ -444,10 +443,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   else{const v=sec.querySelector('video');if(v)v.pause();$('work').scrollIntoView({behavior:'smooth'})}
  }
  document.addEventListener('click',e=>{const b=e.target.closest('[data-close]');if(!b)return;const row=document.querySelector('[data-go="'+b.dataset.close+'"]');toggleProj(row,b.dataset.close)});
- /* nav follows the section in view */
- const navs=[...document.querySelectorAll('nav a')];
- const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){const id=en.target.id==='blend'?'work':en.target.id==='about'?'contact':en.target.id;navs.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+id))}}),{rootMargin:'-45% 0px -50% 0px'});
- ['work','blend','about'].forEach(id=>io.observe($(id)));
  /* email shown on demand */
  const m=$('mail');try{const addr=atob(m.dataset.e).split('').reverse().join('');m.addEventListener('click',e=>{e.preventDefault();if(m.dataset.shown){location.href='mai'+'lto:'+addr}else{m.textContent=addr;m.dataset.shown=1}})}catch(e){}
  /* small round cursor */
