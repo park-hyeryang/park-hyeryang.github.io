@@ -157,7 +157,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   </a>
   <nav>
    <a class="lbl sel" data-g="nav" href="#work">Work</a>
-   <a class="lbl sel" data-g="nav" href="#about">About</a>
    <a class="lbl sel" data-g="nav" href="#contact">Contact</a>
   </nav>
  </div>
@@ -385,7 +384,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
  document.addEventListener('keydown',e=>{const el=e.target.closest&&e.target.closest('.sel[tabindex]');if(el&&(e.key==='Enter'||e.key===' ')){e.preventDefault();el.click()}});
  /* nav follows the section in view */
  const navs=[...document.querySelectorAll('nav a')];
- const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){const id=en.target.id==='blend'?'work':en.target.id;navs.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+id))}}),{rootMargin:'-45% 0px -50% 0px'});
+ const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){const id=en.target.id==='blend'?'work':en.target.id==='about'?'contact':en.target.id;navs.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+id))}}),{rootMargin:'-45% 0px -50% 0px'});
  ['work','blend','about'].forEach(id=>io.observe($(id)));
  /* email shown on demand */
  const m=$('mail');try{const addr=atob(m.dataset.e).split('').reverse().join('');m.addEventListener('click',e=>{e.preventDefault();if(m.dataset.shown){location.href='mai'+'lto:'+addr}else{m.textContent=addr;m.dataset.shown=1}})}catch(e){}
