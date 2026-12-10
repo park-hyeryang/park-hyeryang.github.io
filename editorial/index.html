@@ -73,6 +73,12 @@ hr{border:0;border-top:1px solid var(--line)}
 .dir svg{width:44px;height:44px}.dir svg *{fill:currentColor}
 .dir .cap{color:inherit;font-size:12px}.dir .kr{font-size:13px;color:var(--sub);margin-top:-6px}
 #mail{font-weight:700}
+.proj{animation:projIn .45s ease}
+@keyframes projIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.proj{animation:none}}
+.close-p{display:block;margin:72px auto 0;font-family:var(--lat);font-weight:700;font-size:13px;letter-spacing:.12em;background:none;border:1.5px solid var(--ink);color:var(--ink);padding:14px 28px;cursor:pointer;transition:color .2s,border-color .2s}
+.close-p:hover,.close-p:focus-visible{color:var(--pt);border-color:var(--pt);outline:none}
+.idx .soon{font-family:var(--lat);font-weight:700;font-size:12px;letter-spacing:.08em;color:var(--pt)}
 /* work index */
 .idx{width:100%;border-collapse:collapse}
 .idx th{font-family:var(--lat);font-weight:700;font-size:12px;letter-spacing:.08em;text-align:left;color:var(--sub);padding:0 0 14px;border-bottom:1px solid var(--ink)}
@@ -208,15 +214,15 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   <table class="idx">
    <thead><tr><th>NO.</th><th>PROJECT</th><th>TYPE</th><th>SITE · YEAR</th><th>STATUS</th><th></th></tr></thead>
    <tbody>
-    <tr class="sel" data-g="idx" data-go="blend" tabindex="0"><td class="no">01</td><td class="nm">BLEND</td><td>주상복합 10층</td><td>서울 가로수길 · 2026</td><td>완료</td><td class="go">VIEW ↓</td></tr>
-    <tr class="sel dim" data-g="idx" tabindex="0"><td class="no">02</td><td class="nm">H HOUSE</td><td>2층 단독주택</td><td>—</td><td>준비 중</td><td class="go"></td></tr>
+    <tr class="sel" data-g="idx" data-go="blend" aria-controls="blend" aria-expanded="false" tabindex="0"><td class="no">01</td><td class="nm">BLEND</td><td>주상복합 10층</td><td>서울 가로수길 · 2026</td><td>완료</td><td class="go" data-open="CLOSE ↑" data-shut="VIEW ↓">VIEW ↓</td></tr>
+    <tr class="sel dim" data-g="idx" data-soon="1" tabindex="0"><td class="no">02</td><td class="nm">H HOUSE</td><td>2층 단독주택</td><td>—</td><td>준비 중</td><td class="go"></td></tr>
    </tbody>
   </table>
  </div>
 </section>
 
 <!-- PROJECT: BLEND -->
-<section id="blend" style="padding-top:0">
+<section id="blend" class="proj" style="padding-top:0" hidden>
  <div class="wrap">
   <img class="ph cover" style="--ar:1600/850" src="img/a101.jpg" alt="BLEND 외관 렌더링">
   <div class="p-head">
@@ -356,6 +362,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
    </div>
   </div>
  </div>
+ <div class="wrap"><button type="button" class="close-p" data-close="blend">CLOSE PROJECT ↑</button></div>
 </section>
 
 <hr class="wrap" style="max-width:calc(var(--w) - 2*clamp(20px,6vw,64px))">
@@ -402,9 +409,20 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   const g=el.dataset.g;
   if(g)document.querySelectorAll('.sel[data-g="'+g+'"]').forEach(x=>{if(x!==el)x.classList.remove('on')});
   el.classList.toggle('on',g==='nav'||!el.classList.contains('on'));
-  if(el.dataset.go)document.getElementById(el.dataset.go).scrollIntoView({behavior:'smooth'});
+  if(el.dataset.go)toggleProj(el,el.dataset.go);
+  if(el.dataset.soon){const c=el.querySelector('.go');c.innerHTML=el.classList.contains('on')?'<span class="soon">COMING SOON</span>':''}
  });
  document.addEventListener('keydown',e=>{const el=e.target.closest&&e.target.closest('.sel[tabindex]');if(el&&(e.key==='Enter'||e.key===' ')){e.preventDefault();el.click()}});
+ /* projects open from the work list and close again */
+ function toggleProj(row,id){
+  const sec=$(id),open=sec.hidden;
+  document.querySelectorAll('.proj').forEach(p=>{if(p!==sec)p.hidden=true});
+  sec.hidden=!open;row.classList.toggle('on',open);row.setAttribute('aria-expanded',open);
+  const g=row.querySelector('.go');if(g&&g.dataset.open)g.textContent=open?g.dataset.open:g.dataset.shut;
+  if(open){sec.style.animation='none';sec.offsetHeight;sec.style.animation='';sec.scrollIntoView({behavior:'smooth'})}
+  else{const v=sec.querySelector('video');if(v)v.pause();$('work').scrollIntoView({behavior:'smooth'})}
+ }
+ document.addEventListener('click',e=>{const b=e.target.closest('[data-close]');if(!b)return;const row=document.querySelector('[data-go="'+b.dataset.close+'"]');toggleProj(row,b.dataset.close)});
  /* nav follows the section in view */
  const navs=[...document.querySelectorAll('nav a')];
  const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){const id=en.target.id==='blend'?'work':en.target.id==='about'?'contact':en.target.id;navs.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+id))}}),{rootMargin:'-45% 0px -50% 0px'});
@@ -415,7 +433,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
  const N=47,pad=n=>String(n).padStart(2,'0');let p=1;
  function go(n){p=(n-1+N)%N+1;$('deckImg').src='slides/'+pad(p)+'.jpg';$('deckImg').alt='BLEND 프레젠테이션 '+p+'페이지';$('pg').textContent=pad(p)+' / '+N;[p+1,p-1].forEach(k=>{if(k>=1&&k<=N){new Image().src='slides/'+pad(k)+'.jpg'}})}
  $('prev').onclick=()=>go(p-1);$('next').onclick=()=>go(p+1);
- addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('video'))return;const r=$('deckImg').getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;if(e.key==='ArrowRight')go(p+1);if(e.key==='ArrowLeft')go(p-1)});
+ addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('video'))return;if($('blend').hidden)return;const r=$('deckImg').getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;if(e.key==='ArrowRight')go(p+1);if(e.key==='ArrowLeft')go(p-1)});
  /* keep pictures from being saved by right-click or drag */
  document.addEventListener('contextmenu',e=>{if(e.target.closest('img,video'))e.preventDefault()});
  document.addEventListener('dragstart',e=>{if(e.target.closest('img'))e.preventDefault()});
