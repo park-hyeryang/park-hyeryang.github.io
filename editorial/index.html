@@ -86,7 +86,7 @@ hr{border:0;border-top:1px solid var(--line)}
 
 .cred{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,88px);margin-top:clamp(56px,7vw,88px)}
 .yl{width:100%;border-collapse:collapse;margin-top:16px;border-top:1px solid var(--ink)}
-.yl td{padding:13px 0;border-bottom:1px solid var(--line);font-size:15px;font-weight:500;vertical-align:baseline}
+.yl td{padding:13px 0;border-bottom:1px solid var(--line);font-size:15px;font-weight:500;vertical-align:middle}
 .yl td.y{width:72px;font-family:var(--lat);font-weight:700;font-size:14px;color:var(--sub)}
 .yl .org{display:block;font-size:13px;font-weight:400;color:var(--sub);margin-top:2px}
 .sel:hover .org{color:var(--pt)}
@@ -111,7 +111,7 @@ hr{border:0;border-top:1px solid var(--line)}
 .chap-main>.chap>.k{display:none}
 .toc-side{position:sticky;top:104px;align-self:start;padding-top:clamp(64px,8vw,104px)}
 .toc-side ol{list-style:none;margin-top:12px;border-left:1px solid var(--line)}
-.toc-side li a{display:flex;gap:10px;align-items:baseline;padding:6px 0 6px 14px;margin-left:-1px;border-left:2px solid transparent;color:#a3a3a3;transition:color .25s,border-color .25s}
+.toc-side li a{display:flex;gap:10px;align-items:center;padding:6px 0 6px 14px;margin-left:-1px;border-left:2px solid transparent;color:#a3a3a3;transition:color .25s,border-color .25s}
 .toc-side li.done a{color:var(--ink)}
 .toc-side li.cur a{border-left-color:var(--ink);font-weight:700}
 .toc-side .no{font-family:var(--lat);font-weight:800;font-size:11px;letter-spacing:.1em;min-width:18px}
@@ -121,7 +121,7 @@ hr{border:0;border-top:1px solid var(--line)}
 /* work index */
 .idx{width:100%;border-collapse:collapse}
 .idx th{font-family:var(--lat);font-weight:700;font-size:12px;letter-spacing:.08em;text-align:left;color:var(--sub);padding:0 0 14px;border-bottom:1px solid var(--ink)}
-.idx td{padding:22px 0;border-bottom:1px solid var(--line);font-size:16px;vertical-align:baseline}
+.idx td{padding:22px 0;border-bottom:1px solid var(--line);font-size:16px;vertical-align:middle}
 .idx td.no{font-family:var(--lat);font-weight:700;width:64px}
 .idx td.nm{font-family:var(--lat);font-weight:800;font-size:22px;letter-spacing:.02em}
 .idx tr.dim td{color:#999}
@@ -151,17 +151,19 @@ hr{border:0;border-top:1px solid var(--line)}
 .g2{display:grid;grid-template-columns:1fr 1fr;gap:24px}
 .ph{width:100%;aspect-ratio:var(--ar,16/9);object-fit:cover;background:#ddd}
 .facts{display:grid;grid-template-columns:auto 1fr;column-gap:32px;border-top:1px solid var(--ink);margin-top:8px}
-.facts dt,.facts dd{padding:13px 0;border-bottom:1px solid var(--line)}
+.facts dt,.facts dd{padding:13px 0;border-bottom:1px solid var(--line);display:flex;align-items:center}
 .facts dd{font-weight:500}
 
 .tags{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
 .tags span{font-family:var(--lat);font-weight:700;font-size:13px;letter-spacing:.12em;border:1.5px solid currentColor;padding:8px 16px}
 
 .stack{width:100%;border-collapse:collapse;margin-top:36px;border-top:1px solid var(--ink)}
-.stack td{padding:11px 0;border-bottom:1px solid var(--line);font-size:15px}
+.stack td{padding:11px 0;border-bottom:1px solid var(--line);font-size:15px;vertical-align:middle}
 .stack td.f{font-family:var(--lat);font-weight:700;width:72px}
 .stack td.h{text-align:right;font-family:var(--lat);font-weight:500;width:90px;color:var(--sub)}
-.stack td.m{text-align:right;width:72px;font-weight:700;font-size:13px;color:var(--pt)}
+.stack th{font-family:var(--kr);font-weight:700;font-size:13px;color:var(--sub);text-align:left;padding:12px 0;border-bottom:1px solid var(--ink)}
+.stack th:first-child{padding-left:12px}.stack th.h,.stack th.m{text-align:right}.stack th:last-child{padding-right:12px}
+.stack td.m{text-align:right;width:84px;font-weight:700;font-size:13px;color:var(--pt)}
 .stack tr.c td{background:rgba(0,0,0,.035)}
 .stack tr td:first-child{padding-left:12px}.stack tr td:last-child{padding-right:12px}
 .note{margin-top:12px}
@@ -172,8 +174,8 @@ hr{border:0;border-top:1px solid var(--line)}
 .mass{background:transparent}
 
 .role{list-style:none;border-top:1px solid var(--ink)}
-.role li{padding:14px 0;border-bottom:1px solid var(--line);font-weight:500;display:flex;gap:20px}
-.role li .cap{min-width:56px}
+.role li{padding:14px 0;border-bottom:1px solid var(--line);font-weight:500;display:grid;grid-template-columns:96px 1fr;column-gap:32px;align-items:center}
+
 
 /* deck */
 .deck img{width:100%;aspect-ratio:16/9;object-fit:contain;background:#fff;border:1px solid var(--line)}
@@ -310,9 +312,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
    <div class="k"><div class="no">02</div><span class="lbl">Concept &amp; Program</span><span class="kr">콘셉트 · 공간 구성</span></div>
    <div>
     <h3>경계는 지키고, 흐름은 잇는다.</h3>
-    <p>1~3층은 거리와 이어지는 통창 중심의 상업층, 4~9층은 프라이버시를 우선한 주거층, 10층은 펜트하우스입니다. 상업과 주거의 동선을 분리하고 자연채광과 열린 조망을 확보했습니다.</p>
+    <p>1~3층은 거리와 이어지는 통창 중심의 상업층, 4~9층은 프라이버시를 우선한 주거층, 10층은 펜트하우스입니다. 상업공간과 주거공간의 동선을 분리하고 자연채광과 열린 조망을 확보했습니다.</p>
     <div class="tags"><span >BLEND</span><span >LAYER</span><span >WARM</span><span >OPEN</span><span >STREET</span><span >PRIVATE</span></div>
-    <table class="stack" aria-label="층별 구성과 층고">
+    <table class="stack" aria-label="층별 구성과 층고"><thead><tr><th>층수</th><th>용도</th><th class="h">층고(mm)</th><th class="m">설계 담당</th></tr></thead><tbody>
      <tr ><td class="f">10F</td><td>펜트하우스 · 2세대</td><td class="h">4,000</td><td class="m"></td></tr>
      <tr ><td class="f">9F</td><td>아파트</td><td class="h">3,500</td><td class="m"></td></tr>
      <tr ><td class="f">8F</td><td>아파트</td><td class="h">3,500</td><td class="m"></td></tr>
@@ -323,8 +325,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
      <tr class="c"><td class="f">3F</td><td>피트니스 · 공유 오피스</td><td class="h">4,500</td><td class="m"></td></tr>
      <tr class="c"><td class="f">2F</td><td>미용실 · 가구 쇼룸</td><td class="h">4,500</td><td class="m">담당</td></tr>
      <tr class="c"><td class="f">1F</td><td>퍼퓸샵 · 편집샵 · 카페</td><td class="h">5,000</td><td class="m">담당</td></tr>
-    </table>
-    <p class="cap note">층고 (mm) · 담당 = 직접 설계한 층</p>
+    </tbody></table>
+    <p class="cap note">담당 = 직접 설계한 층</p>
    </div>
   </div>
 
@@ -430,7 +432,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   <div class="str">
    <div class="lbl">Strengths</div>
    <div class="grid">
-    <div class="it"><div class="no">01</div><h4>치수와 숫자를 끝까지 맞추는 꼼꼼함</h4><p class="pts">자금 업무를 맡아 억 단위 금액을 매일 다루며, 작은 오류도 지급 전에 찾아내는 습관을 길렀습니다. 그 꼼꼼함으로 이제는 도면의 치수까지 정확하게 맞추고 싶습니다.</p></div>
+    <div class="it"><div class="no">01</div><h4>치수와 숫자를 끝까지 맞추는 꼼꼼함</h4><p class="pts">작은 오류도 허용하지 않는 억 단위의 자금 업무를 통해 기른 꼼꼼함으로, 이제는 도면의 치수까지 정확하게 맞추고 싶습니다.</p></div>
     <div class="it"><div class="no">02</div><h4>디자인과 현장을 잇는 조율력</h4><p class="pts">영업지원 업무를 맡아 공장과 거래처 사이에서 생산·출하 일정과 납기를 조정하고 소통했습니다. 이 경험을 바탕으로 고객과 현장, 협력업체를 잇는 역할을 맡겠습니다.</p></div>
     <div class="it"><div class="no">03</div><h4>빠르게 익혀 끝까지 구현하는 실행력</h4><p class="pts">BIM 프로젝트 5개월 과정에서 AutoCAD, SketchUp, 3ds Max, Revit 사용법을 익혀 포트폴리오 영상까지 직접 제작했습니다. 전산응용건축제도기능사·실내건축기능사 필기에 합격했고, 한양사이버대학교 건축디자인공학과 입학을 앞두고 있습니다.</p></div>
     <div class="it"><div class="no">04</div><h4>전체를 보고 맞추는 팀 리딩</h4><p class="pts">3인 팀 프로젝트의 팀장으로 팀원들의 의견을 모아 회의를 이끌고, 서로 다른 공간을 하나의 건물로 맞추는 책임을 맡았습니다. 훈련 과정에서는 동기들과 부족한 부분을 함께 채우며 수강생 중 유일하게 우수상을 받았습니다.</p></div>
