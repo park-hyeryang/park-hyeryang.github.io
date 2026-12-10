@@ -67,7 +67,8 @@ hr{border:0;border-top:1px solid var(--line)}
 .lang svg *{fill:currentColor}
 .lang .cap{color:inherit;font-size:14px}
 
-.dirlead{font-size:15px;color:var(--sub);margin:4px 0 0}
+.ctext{font-size:15px;line-height:1.75;margin:6px 0 16px;font-weight:400}
+.dir.dir-l{max-width:420px;margin:48px 0 0}
 .dir{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:22px 0 24px}
 .dir .d{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
 .dir svg{width:44px;height:44px}.dir svg *{fill:currentColor}
@@ -79,6 +80,10 @@ hr{border:0;border-top:1px solid var(--line)}
 .close-p{display:block;margin:72px auto 0;font-family:var(--lat);font-weight:700;font-size:13px;letter-spacing:.12em;background:none;border:1.5px solid var(--ink);color:var(--ink);padding:14px 28px;cursor:pointer;transition:color .2s,border-color .2s}
 .close-p:hover,.close-p:focus-visible{color:var(--pt);border-color:var(--pt);outline:none}
 .idx .soon{font-family:var(--lat);font-weight:700;font-size:12px;letter-spacing:.08em;color:var(--pt)}
+.pts{list-style:none;font-size:14.5px;line-height:1.65;color:var(--sub)}
+.pts li{position:relative;padding-left:14px}.pts li+li{margin-top:4px}
+.pts li::before{content:"";position:absolute;left:0;top:.8em;width:6px;height:1.5px;background:currentColor}
+.str .it.on .pts{color:var(--ink)}
 /* work index */
 .idx{width:100%;border-collapse:collapse}
 .idx th{font-family:var(--lat);font-weight:700;font-size:12px;letter-spacing:.08em;text-align:left;color:var(--sub);padding:0 0 14px;border-bottom:1px solid var(--ink)}
@@ -159,7 +164,7 @@ video{width:100%;aspect-ratio:16/9;background:#111}
 .str .it:nth-child(odd){padding-right:clamp(20px,4vw,56px)}
 .str .it:nth-child(even){padding-left:clamp(20px,4vw,56px);border-left:1px solid var(--line)}
 .str .no{font-family:var(--lat);font-weight:800;font-size:13px;letter-spacing:.1em;color:var(--sub)}
-.str h4{font-size:19px;font-weight:700;margin:6px 0 0;letter-spacing:-.01em}
+.str h4{font-size:19px;font-weight:700;margin:6px 0 12px;letter-spacing:-.01em}
 .str p{margin:0;font-size:15px;color:var(--sub)}
 .str .it.on p{color:var(--ink)}
 @media (max-width:820px){.str .grid{grid-template-columns:1fr}.str .it:nth-child(n){padding:22px 0;border-left:0}}
@@ -373,23 +378,23 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   <div>
    <div class="lbl">About</div>
    <h2 style="margin-top:14px">Ideas become<br>spaces.</h2>
-   <p>공간의 구조를 이해하고 시각적으로 설득력 있게 표현하는 과정에 관심이 있습니다. CAD 도면과 3D 모델링을 기반으로 건축과 인테리어를 연결하는 작업을 이어갑니다.</p>
+   <div class="dir dir-l"><div class="d sel" data-g="dir"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="4" y="10" width="56" height="10"/><rect x="4" y="27" width="56" height="10"/><rect x="4" y="44" width="56" height="10"/></svg><span class="cap">Drawing</span><span class="kr">도면</span></div><div class="d sel" data-g="dir"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4a28 28 0 0 1 28 28H48a16 16 0 0 0-32 0H4A28 28 0 0 1 32 4z"/><path d="M32 30a28 28 0 0 1 28 28H48a16 16 0 0 0-32 0H4a28 28 0 0 1 28-28z"/></svg><span class="cap">Modeling</span><span class="kr">모델링</span></div><div class="d sel" data-g="dir"><svg viewBox="0 0 64 64" aria-hidden="true"><g transform="rotate(45 32 32)"><rect x="10" y="10" width="12" height="12"/><rect x="26" y="10" width="12" height="12"/><rect x="42" y="10" width="12" height="12"/><rect x="10" y="26" width="12" height="12"/><rect x="26" y="26" width="12" height="12"/><rect x="42" y="26" width="12" height="12"/><rect x="10" y="42" width="12" height="12"/><rect x="26" y="42" width="12" height="12"/><rect x="42" y="42" width="12" height="12"/></g></svg><span class="cap">Visualization</span><span class="kr">시각화</span></div></div>
   </div>
   <div class="list">
    <dl>
     <div class="sel" data-g="ab"><dt class="cap">Name</dt><dd>박혜량 · Park Hye Ryang</dd></div>
     <div><dt class="cap">Tools</dt><dd><div class="tools"><span class="tl sel" data-g="tl"><i>CAD</i>AutoCAD</span><span class="tl sel" data-g="tl"><i>SKP</i>SketchUp</span><span class="tl sel" data-g="tl"><i>3DS</i>3ds Max</span><span class="tl sel" data-g="tl"><i>RVT</i>Revit</span><span class="tl sel" data-g="tl"><i>PS</i>Photoshop</span><span class="tl sel" data-g="tl"><i>PR</i>Premiere Pro</span><span class="tl sel" data-g="tl"><i>AI</i>Illustrator</span></div></dd></div>
     <div class="sel" data-g="ab"><dt class="cap">Recognition</dt><dd>BIM 설계 과정 수강생 대표 우수상 · 2026.10</dd></div>
-    <div id="contact"><dt class="cap">Contact</dt><dd><p class="dirlead">원하는 방향 · 건축 CAD 설계 지원, SketchUp 모델링, 건축 3D 시각화</p><div class="dir"><div class="d sel" data-g="dir"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="4" y="10" width="56" height="10"/><rect x="4" y="27" width="56" height="10"/><rect x="4" y="44" width="56" height="10"/></svg><span class="cap">Drawing</span><span class="kr">도면</span></div><div class="d sel" data-g="dir"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4a28 28 0 0 1 28 28H48a16 16 0 0 0-32 0H4A28 28 0 0 1 32 4z"/><path d="M32 30a28 28 0 0 1 28 28H48a16 16 0 0 0-32 0H4a28 28 0 0 1 28-28z"/></svg><span class="cap">Modeling</span><span class="kr">모델링</span></div><div class="d sel" data-g="dir"><svg viewBox="0 0 64 64" aria-hidden="true"><g transform="rotate(45 32 32)"><rect x="10" y="10" width="12" height="12"/><rect x="26" y="10" width="12" height="12"/><rect x="42" y="10" width="12" height="12"/><rect x="10" y="26" width="12" height="12"/><rect x="26" y="26" width="12" height="12"/><rect x="42" y="26" width="12" height="12"/><rect x="10" y="42" width="12" height="12"/><rect x="26" y="42" width="12" height="12"/><rect x="42" y="42" width="12" height="12"/></g></svg><span class="cap">Visualization</span><span class="kr">시각화</span></div></div><a id="mail" class="sel" data-g="ab" href="#" data-e="bW9jLmxpYW1nQGtyYXAuZ25heXJleWg=">이메일 보기 →</a></dd></div>
+    <div id="contact"><dt class="cap">Contact</dt><dd><p class="ctext">공간의 구조를 이해하고 시각적으로 설득력 있게 표현하는 과정에 관심이 있습니다. CAD 도면과 3D 모델링을 기반으로 건축과 인테리어를 연결하는 작업을 이어갑니다.</p><a id="mail" class="sel" data-g="ab" href="#" data-e="bW9jLmxpYW1nQGtyYXAuZ25heXJleWg=">이메일 보기 →</a></dd></div>
    </dl>
   </div>
   <div class="str">
    <div class="lbl">Strengths</div>
    <div class="grid">
-    <div class="it sel" data-g="str"><div class="no">01</div><h4>치수와 숫자를 끝까지 맞추는 꼼꼼함</h4></div>
-    <div class="it sel" data-g="str"><div class="no">02</div><h4>디자인과 현장을 잇는 조율력</h4></div>
-    <div class="it sel" data-g="str"><div class="no">03</div><h4>빠르게 익혀 끝까지 구현하는 실행력</h4></div>
-    <div class="it sel" data-g="str"><div class="no">04</div><h4>전체를 보고 맞추는 팀 리딩</h4></div>
+    <div class="it sel" data-g="str"><div class="no">01</div><h4>치수와 숫자를 끝까지 맞추는 꼼꼼함</h4><ul class="pts"><li>7년간 자금·영업지원 업무로 억 단위 금액과 제작 치수 관리</li><li>결의서·전표·자금일보 엑셀 대조로 지급 전 오류 확인</li><li>규격 외 치수는 견적서·발주서를 이중 대조</li></ul></div>
+    <div class="it sel" data-g="str"><div class="no">02</div><h4>디자인과 현장을 잇는 조율력</h4><ul class="pts"><li>공장과 거래처 사이 생산·출하 일정과 납기 조율</li><li>설비 고장 시 급한 건 우선 출하, 대체 출하로 납품 유지</li><li>디자인·현장·협력업체를 잇는 확인과 조율 역할</li></ul></div>
+    <div class="it sel" data-g="str"><div class="no">03</div><h4>빠르게 익혀 끝까지 구현하는 실행력</h4><ul class="pts"><li>5개월 과정: AutoCAD → SketchUp → 3ds Max → 영상까지 완성</li><li>전산응용건축제도 도면 작성 2시간 30분 → 1시간 30분</li><li>실내건축기능사·전산응용건축제도기능사 필기 합격</li></ul></div>
+    <div class="it sel" data-g="str"><div class="no">04</div><h4>전체를 보고 맞추는 팀 리딩</h4><ul class="pts"><li>3인 팀 프로젝트 팀장, 건물 톤을 아이보리·브라운으로 통일</li><li>주거 배치안을 여러 개 먼저 제시하고 회의로 디테일 결정</li><li>훈련 과정 수강생 중 유일한 우수상 수상</li></ul></div>
    </div>
   </div>
  </div>
