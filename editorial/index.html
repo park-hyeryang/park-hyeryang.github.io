@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PARK HYE RYANG — Architecture + Interior Portfolio</title>
+<meta name="description" content="박혜량 건축·인테리어 포트폴리오 — CAD 도면, 3D 모델링, 시각화">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/montserrat@5.0.19/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/montserrat@5.0.19/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/montserrat@5.0.19/800.css">
+<style>
+:root{
+  --bg:#ececec;--ink:#1b1b1b;--sub:#555;--line:#cfcfcf;
+  --pt:#c8642e;            /* point colour — change here */
+  --lat:"Montserrat","Pretendard Variable",Pretendard,system-ui,sans-serif;
+  --kr:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+  --w:1120px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--kr);font-size:16px;line-height:1.8;word-break:keep-all;-webkit-font-smoothing:antialiased}
+img,video,svg{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:var(--w);margin:0 auto;padding:0 clamp(20px,6vw,64px)}
+
+/* type */
+.lbl{font-family:var(--lat);font-weight:700;font-size:14px;letter-spacing:.06em;text-transform:uppercase}
+.cap{font-family:var(--lat);font-weight:500;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--sub)}
+.desc{color:var(--sub);font-size:15px;line-height:1.75;max-width:34em}
+h1,h2,h3{font-family:var(--lat);font-weight:800;letter-spacing:.01em;line-height:1.1}
+
+/* select effect: hover or click turns text to the point colour */
+.sel{cursor:pointer;transition:color .2s ease}
+.sel:hover,.sel.on,.sel:focus-visible{color:var(--pt);outline:none}
+.sel.on .cap,.sel:hover .cap{color:var(--pt)}
+
+/* header */
+header{position:sticky;top:0;z-index:10;background:rgba(236,236,236,.94);backdrop-filter:blur(6px)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:76px}
+.brand{display:flex;align-items:center;gap:14px}
+.brand svg{width:28px;height:32px}
+.brand svg g{stroke:currentColor}
+nav{display:flex;gap:clamp(18px,3vw,40px)}
+
+/* sections */
+section{padding:clamp(72px,10vw,128px) 0}
+.sec-h{margin-bottom:40px}
+.sec-h .lbl{margin-bottom:10px}
+hr{border:0;border-top:1px solid var(--line)}
+
+/* hero */
+.hero{padding-top:clamp(64px,10vw,120px)}
+.hero h1{font-size:clamp(44px,8.4vw,104px);margin:22px 0 28px}
+.hero .lead{font-size:clamp(17px,1.6vw,20px);font-weight:500;color:var(--ink);max-width:30em}
+.lang{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:clamp(64px,8vw,104px);max-width:720px}
+.lang .it{display:flex;flex-direction:column;align-items:center;gap:18px;text-align:center}
+.lang svg{width:64px;height:64px}
+.lang svg *{fill:currentColor}
+.lang .cap{color:inherit;font-size:14px}
+
+/* work index */
+.idx{width:100%;border-collapse:collapse}
+.idx th{font-family:var(--lat);font-weight:700;font-size:12px;letter-spacing:.08em;text-align:left;color:var(--sub);padding:0 0 14px;border-bottom:1px solid var(--ink)}
+.idx td{padding:22px 0;border-bottom:1px solid var(--line);font-size:16px;vertical-align:baseline}
+.idx td.no{font-family:var(--lat);font-weight:700;width:64px}
+.idx td.nm{font-family:var(--lat);font-weight:800;font-size:22px;letter-spacing:.02em}
+.idx tr.dim td{color:#999}
+.idx tr.dim:hover td,.idx tr.dim.on td{color:var(--pt)}
+
+/* project */
+.cover{margin-top:8px}
+.p-head{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(32px,6vw,88px);margin-top:56px;align-items:start}
+.p-head h2{font-size:clamp(40px,6vw,76px)}
+.p-head .sub{font-family:var(--lat);font-weight:700;font-size:15px;letter-spacing:.12em;margin-top:14px}
+.p-head p{margin-top:28px;font-size:17px}
+.meta{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--ink)}
+.meta div{padding:16px 0 18px;border-bottom:1px solid var(--line)}
+.meta div:nth-child(odd){padding-right:20px}
+.meta dt{margin-bottom:4px}
+.meta dd{font-size:15px;font-weight:500}
+
+.chap{display:grid;grid-template-columns:200px 1fr;gap:clamp(24px,5vw,72px);padding-top:clamp(64px,8vw,104px)}
+.chap>.k{position:sticky;top:100px;align-self:start}
+.chap>.k .no{font-family:var(--lat);font-weight:800;font-size:13px;color:var(--sub);letter-spacing:.1em}
+.chap>.k .lbl{margin-top:6px;display:block}
+.chap>.k .kr{font-size:14px;color:var(--sub)}
+.chap h3{font-size:clamp(24px,2.6vw,32px);margin-bottom:18px;font-family:var(--kr);font-weight:700;letter-spacing:-.01em}
+.chap p+p{margin-top:12px}
+.fig{margin-top:32px}
+.fig figcaption{margin-top:12px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.ph{width:100%;aspect-ratio:var(--ar,16/9);object-fit:cover;background:#ddd}
+.facts{display:grid;grid-template-columns:auto 1fr;column-gap:32px;border-top:1px solid var(--ink);margin-top:8px}
+.facts dt,.facts dd{padding:13px 0;border-bottom:1px solid var(--line)}
+.facts dd{font-weight:500}
+
+.tags{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.tags span{font-family:var(--lat);font-weight:700;font-size:13px;letter-spacing:.12em;border:1.5px solid currentColor;padding:8px 16px}
+
+.stack{width:100%;border-collapse:collapse;margin-top:36px;border-top:1px solid var(--ink)}
+.stack td{padding:11px 0;border-bottom:1px solid var(--line);font-size:15px}
+.stack td.f{font-family:var(--lat);font-weight:700;width:72px}
+.stack td.h{text-align:right;font-family:var(--lat);font-weight:500;width:90px;color:var(--sub)}
+.stack td.m{text-align:right;width:72px;font-weight:700;font-size:13px;color:var(--pt)}
+.stack tr.c td{background:rgba(0,0,0,.035)}
+.stack tr td:first-child{padding-left:12px}.stack tr td:last-child{padding-right:12px}
+.note{margin-top:12px}
+
+.dwg{position:relative;background:#fff;padding:36px 20px 20px}
+.dwg img{width:100%;aspect-ratio:1/1;object-fit:contain}
+.dwg .wm{position:absolute;left:16px;top:12px;font-family:var(--lat);font-weight:500;font-size:10px;letter-spacing:.24em;color:#8a8a8a}
+.mass{background:transparent}
+
+.role{list-style:none;border-top:1px solid var(--ink)}
+.role li{padding:14px 0;border-bottom:1px solid var(--line);font-weight:500;display:flex;gap:20px}
+.role li .cap{min-width:56px}
+
+/* deck */
+.deck img{width:100%;aspect-ratio:16/9;object-fit:contain;background:#fff;border:1px solid var(--line)}
+.deck .ctl{display:flex;align-items:center;justify-content:space-between;margin-top:16px}
+.deck button{font-family:var(--lat);font-weight:700;font-size:14px;letter-spacing:.1em;background:none;border:0;color:var(--ink);cursor:pointer;padding:8px 0;transition:color .2s}
+.deck button:hover,.deck button:focus-visible{color:var(--pt);outline:none}
+.deck .pg{font-family:var(--lat);font-weight:700;font-size:14px;letter-spacing:.1em}
+
+video{width:100%;aspect-ratio:16/9;background:#111}
+
+/* about */
+.about{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(32px,6vw,88px)}
+.about h2{font-size:clamp(36px,5vw,64px)}
+.about p{margin-top:24px;font-size:17px}
+.list dl{border-top:1px solid var(--ink)}
+.list dl>div{padding:16px 0;border-bottom:1px solid var(--line)}
+.list dd{font-weight:500}
+
+footer{padding:56px 0 64px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+
+@media (max-width:820px){
+  .p-head,.about,.chap{grid-template-columns:1fr}
+  .chap>.k{position:static}
+  .g2{grid-template-columns:1fr}
+  .meta{grid-template-columns:1fr}
+  .idx th:nth-child(4),.idx td:nth-child(4){display:none}
+  nav{gap:16px}.brand .lbl{display:none}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.sel{transition:none}}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="wrap">
+  <a href="#top" class="brand sel" data-g="nav" aria-label="맨 위로">
+   <svg viewBox="-470 -60 940 1080" aria-hidden="true"><g fill="none" stroke-width="64"><path d="M-404 738 V233 L0 0 L404 233 V463 L0 696"/><path d="M0 958 V466 L404 233"/><path d="M-404 463 L0 696 M-175 101 L229 334 M196 583 L420 713"/></g></svg>
+   <span class="lbl">Park Hye Ryang</span>
+  </a>
+  <nav>
+   <a class="lbl sel" data-g="nav" href="#work">Work</a>
+   <a class="lbl sel" data-g="nav" href="#about">About</a>
+   <a class="lbl sel" data-g="nav" href="#contact">Contact</a>
+  </nav>
+ </div>
+</header>
+
+<main id="top">
+<!-- HERO -->
+<section class="hero">
+ <div class="wrap">
+  <div class="lbl">Architecture + Interior Portfolio 2026</div>
+  <h1>Blueprint,<br>Shape &amp; Interior.</h1>
+  <p class="lead">도면으로 시작해 형태를 세우고, 실내 공간으로 완성합니다.</p>
+  <div class="lang">
+   <div class="it sel" data-g="lang" tabindex="0">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="4" y="10" width="56" height="10"/><rect x="4" y="27" width="56" height="10"/><rect x="4" y="44" width="56" height="10"/></svg>
+    <span class="cap">Drawing</span>
+   </div>
+   <div class="it sel" data-g="lang" tabindex="0">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4a28 28 0 0 1 28 28H48a16 16 0 0 0-32 0H4A28 28 0 0 1 32 4z"/><path d="M32 30a28 28 0 0 1 28 28H48a16 16 0 0 0-32 0H4a28 28 0 0 1 28-28z"/></svg>
+    <span class="cap">Modeling</span>
+   </div>
+   <div class="it sel" data-g="lang" tabindex="0">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><g transform="rotate(45 32 32)"><rect x="10" y="10" width="12" height="12"/><rect x="26" y="10" width="12" height="12"/><rect x="42" y="10" width="12" height="12"/><rect x="10" y="26" width="12" height="12"/><rect x="26" y="26" width="12" height="12"/><rect x="42" y="26" width="12" height="12"/><rect x="10" y="42" width="12" height="12"/><rect x="26" y="42" width="12" height="12"/><rect x="42" y="42" width="12" height="12"/></g></svg>
+    <span class="cap">Visualization</span>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- WORK INDEX -->
+<section id="work" style="padding-top:0">
+ <div class="wrap">
+  <div class="sec-h"><div class="lbl">Selected Work</div><p class="desc">도면, 모델링, 시각화를 하나의 흐름으로 연결한 작업들입니다.</p></div>
+  <table class="idx">
+   <thead><tr><th>NO.</th><th>PROJECT</th><th>TYPE</th><th>SITE · YEAR</th><th>STATUS</th></tr></thead>
+   <tbody>
+    <tr class="sel" data-g="idx" data-go="blend" tabindex="0"><td class="no">01</td><td class="nm">BLEND</td><td>주상복합 10층</td><td>서울 가로수길 · 2026</td><td>완료</td></tr>
+    <tr class="sel dim" data-g="idx" tabindex="0"><td class="no">02</td><td class="nm">H HOUSE</td><td>2층 단독주택</td><td>—</td><td>준비 중</td></tr>
+   </tbody>
+  </table>
+ </div>
+</section>
+
+<!-- PROJECT: BLEND -->
+<section id="blend" style="padding-top:0">
+ <div class="wrap">
+  <img class="ph cover" style="--ar:1600/850" src="img/a101.jpg" alt="BLEND 외관 렌더링">
+  <div class="p-head">
+   <div>
+    <div class="cap">01 / Selected Project · 2026</div>
+    <h2 style="margin-top:14px">BLEND.</h2>
+    <div class="sub">BETWEEN STREET AND HOME.</div>
+    <p>상업공간의 개방성이 만드는 도시의 활력과 주거공간의 독립성이 주는 평온함. 서로 다른 삶의 장면들이 경계를 유지하며 자연스럽게 연결되는 가로수길 주상복합 프로젝트입니다.</p>
+   </div>
+   <dl class="meta">
+    <div class="sel" data-g="meta"><dt class="cap">Location</dt><dd>서울 강남구 신사동 545 일대</dd></div>
+    <div class="sel" data-g="meta"><dt class="cap">Type</dt><dd>주상복합 · 지상 10층</dd></div>
+    <div class="sel" data-g="meta"><dt class="cap">Site Area</dt><dd>1,606.8 m² (약 486.1평)</dd></div>
+    <div class="sel" data-g="meta"><dt class="cap">Zoning</dt><dd>제2종일반주거지역</dd></div>
+    <div class="sel" data-g="meta"><dt class="cap">Team</dt><dd>3인 팀 프로젝트 · 팀장</dd></div>
+    <div class="sel" data-g="meta"><dt class="cap">Tools</dt><dd>AutoCAD · SketchUp · 3ds Max · Photoshop · Premiere Pro</dd></div>
+   </dl>
+  </div>
+
+  <!-- 01 site -->
+  <div class="chap">
+   <div class="k"><div class="no">01</div><span class="lbl">Site Analysis</span><span class="kr">대지 분석</span></div>
+   <div>
+    <h3>가로수길 C3 가구, 7개 필지</h3>
+    <dl class="facts">
+     <dt class="cap">Location</dt><dd>서울특별시 강남구 신사동 545 일대 · 7개 필지</dd>
+     <dt class="cap">Site Area</dt><dd>1,606.8 m² · 약 486.1평</dd>
+     <dt class="cap">Zoning</dt><dd>제2종일반주거지역</dd>
+     <dt class="cap">District</dt><dd>가로수길 지구단위계획구역 · C3 가구</dd>
+     <dt class="cap">Access</dt><dd>신사역 8번 출구 도보 9분 · 압구정역 4번 출구 도보 12분</dd>
+    </dl>
+    <figure class="fig"><img class="ph" style="--ar:750/428" src="img/site/massing.jpg" alt="대지 주변 매스"><figcaption class="cap">Massing · 대지 주변 매스</figcaption></figure>
+    <div class="g2 fig">
+     <figure><img class="ph" style="--ar:4/3" src="img/site/pedestrian.jpg" alt="보행 동선"><figcaption class="cap" style="margin-top:12px">Pedestrian · 보행 동선</figcaption></figure>
+     <figure><img class="ph" style="--ar:4/3" src="img/site/street.jpg" alt="가로수길 거리"><figcaption class="cap" style="margin-top:12px">Street View · 가로수길</figcaption></figure>
+    </div>
+   </div>
+  </div>
+
+  <!-- 02 concept -->
+  <div class="chap">
+   <div class="k"><div class="no">02</div><span class="lbl">Concept &amp; Program</span><span class="kr">콘셉트 · 공간 구성</span></div>
+   <div>
+    <h3>경계는 지키고, 흐름은 잇는다.</h3>
+    <p>1~3층은 거리와 이어지는 통창 중심의 상업층, 4~9층은 프라이버시를 우선한 주거층, 10층은 펜트하우스입니다. 상업과 주거의 동선을 분리하고 자연채광과 열린 조망을 확보했습니다.</p>
+    <div class="tags"><span class="sel" data-g="tag">BLEND</span><span class="sel" data-g="tag">LAYER</span><span class="sel" data-g="tag">WARM</span><span class="sel" data-g="tag">OPEN</span><span class="sel" data-g="tag">STREET</span><span class="sel" data-g="tag">PRIVATE</span></div>
+    <table class="stack" aria-label="층별 구성과 층고">
+     <tr class="sel" data-g="fl"><td class="f">10F</td><td>펜트하우스 · 2세대</td><td class="h">4,000</td><td class="m"></td></tr>
+     <tr class="sel" data-g="fl"><td class="f">9F</td><td>아파트</td><td class="h">3,500</td><td class="m"></td></tr>
+     <tr class="sel" data-g="fl"><td class="f">8F</td><td>아파트</td><td class="h">3,500</td><td class="m"></td></tr>
+     <tr class="sel" data-g="fl"><td class="f">7F</td><td>아파트</td><td class="h">3,500</td><td class="m">담당</td></tr>
+     <tr class="sel" data-g="fl"><td class="f">6F</td><td>아파트</td><td class="h">3,500</td><td class="m">담당</td></tr>
+     <tr class="sel" data-g="fl"><td class="f">5F</td><td>아파트</td><td class="h">3,500</td><td class="m"></td></tr>
+     <tr class="sel" data-g="fl"><td class="f">4F</td><td>아파트</td><td class="h">3,500</td><td class="m"></td></tr>
+     <tr class="sel c" data-g="fl"><td class="f">3F</td><td>피트니스 · 공유 오피스</td><td class="h">4,500</td><td class="m"></td></tr>
+     <tr class="sel c" data-g="fl"><td class="f">2F</td><td>미용실 · 가구 쇼룸</td><td class="h">4,500</td><td class="m">담당</td></tr>
+     <tr class="sel c" data-g="fl"><td class="f">1F</td><td>퍼퓸샵 · 편집샵 · 카페</td><td class="h">5,000</td><td class="m">담당</td></tr>
+    </table>
+    <p class="cap note">층고 (mm) · 담당 = 직접 설계한 층</p>
+   </div>
+  </div>
+
+  <!-- 03 mass -->
+  <div class="chap">
+   <div class="k"><div class="no">03</div><span class="lbl">Mass Concept</span><span class="kr">적층형 매스</span></div>
+   <div>
+    <h3>쌓아 올린 매스, 그 사이의 공간</h3>
+    <p>젠가를 떠올리게 하는 적층형 매스 구조로 역동적인 거리의 흐름을 표현했습니다. 매스 사이에 생기는 공간을 활용해 개방감과 공간의 다양성을 강조하고, 상층부 주거의 정돈된 형태와 대비되면서도 하나의 건축물로 어우러지도록 했습니다.</p>
+    <figure class="fig"><img class="mass" src="img/mass-stack.png" alt="적층형 매스 다이어그램"></figure>
+   </div>
+  </div>
+
+  <!-- 04 drawings -->
+  <div class="chap">
+   <div class="k"><div class="no">04</div><span class="lbl">Drawings</span><span class="kr">주요 도면</span></div>
+   <div>
+    <h3>AutoCAD 평면도 · 입면도</h3>
+    <p>대표 평면도와 정면도입니다. 전체 도면은 아래 프레젠테이션에서 볼 수 있습니다.</p>
+    <div class="g2 fig">
+     <figure><div class="dwg"><span class="wm">© PARK HYE RYANG</span><img src="dwg/1f.jpg" alt="1층 상업시설 평면도"></div><figcaption class="cap" style="margin-top:12px">1F · 상업시설 평면도</figcaption></figure>
+     <figure><div class="dwg"><span class="wm">© PARK HYE RYANG</span><img src="dwg/6f.jpg" alt="6·7층 주거 평면도"></div><figcaption class="cap" style="margin-top:12px">6–7F · 주거 평면도</figcaption></figure>
+     <figure><div class="dwg"><span class="wm">© PARK HYE RYANG</span><img src="dwg/10f.jpg" alt="10층 펜트하우스 평면도"></div><figcaption class="cap" style="margin-top:12px">10F · 펜트하우스 평면도</figcaption></figure>
+     <figure><div class="dwg"><span class="wm">© PARK HYE RYANG</span><img src="dwg/el-front.jpg" alt="정면도"></div><figcaption class="cap" style="margin-top:12px">Front · 정면도</figcaption></figure>
+    </div>
+   </div>
+  </div>
+
+  <!-- 05 visualization -->
+  <div class="chap">
+   <div class="k"><div class="no">05</div><span class="lbl">Visualization</span><span class="kr">시각화</span></div>
+   <div>
+    <h3>The city and the building</h3>
+    <p>건물 외관과 상업공간, 가구 쇼룸까지 프로젝트의 주요 장면을 시각화했습니다.</p>
+    <figure class="fig"><img class="ph" src="img/city.jpg" alt="저녁 외관"><figcaption class="cap">Evening Architecture</figcaption></figure>
+    <div class="g2 fig">
+     <figure><img class="ph" src="img/salon.jpg" alt="2층 미용실"><figcaption class="cap" style="margin-top:12px">Commercial · Hair Salon</figcaption></figure>
+     <figure><img class="ph" style="object-position:right" src="img/showroom.jpg" alt="2층 가구 쇼룸"><figcaption class="cap" style="margin-top:12px">Furniture Showroom</figcaption></figure>
+    </div>
+    <figure class="fig"><img class="ph" src="img/winter.jpg" alt="눈 내리는 겨울밤 외관"><figcaption class="cap">Seasonal · Snowfall Night View</figcaption></figure>
+   </div>
+  </div>
+
+  <!-- 06 role -->
+  <div class="chap">
+   <div class="k"><div class="no">06</div><span class="lbl">My Role</span><span class="kr">담당 업무</span></div>
+   <div>
+    <h3>팀장</h3>
+    <ul class="role">
+     <li class="sel" data-g="role"><span class="cap">Design</span>콘셉트 설정과 건축 외관 디자인</li>
+     <li class="sel" data-g="role"><span class="cap">Retail</span>1층 퍼퓸샵 · 2층 미용실 · 가구 쇼룸</li>
+     <li class="sel" data-g="role"><span class="cap">Living</span>6 · 7층 주거공간 설계</li>
+     <li class="sel" data-g="role"><span class="cap">Space</span>3층 테라스 상업공간 · 10층 펜트하우스</li>
+     <li class="sel" data-g="role"><span class="cap">Detail</span>설계 수정 및 마감재 선정</li>
+     <li class="sel" data-g="role"><span class="cap">Camera</span>전체 카메라 동선</li>
+     <li class="sel" data-g="role"><span class="cap">Edit</span>Photoshop · Premiere Pro 이미지 · 영상 편집</li>
+    </ul>
+   </div>
+  </div>
+
+  <!-- 07 presentation -->
+  <div class="chap">
+   <div class="k"><div class="no">07</div><span class="lbl">Presentation</span><span class="kr">프레젠테이션</span></div>
+   <div class="deck">
+    <h3>설계 의도부터 시각화까지</h3>
+    <p>대지분석, 건축 도면, 공간 시각화까지 페이지별로 넘겨 볼 수 있습니다. 방향키로도 넘어갑니다.</p>
+    <img id="deckImg" class="fig" src="slides/01.jpg" alt="BLEND 프레젠테이션 1페이지">
+    <div class="ctl"><button type="button" id="prev">← PREV</button><span class="pg" id="pg">01 / 47</span><button type="button" id="next">NEXT →</button></div>
+   </div>
+  </div>
+
+  <!-- 08 film -->
+  <div class="chap">
+   <div class="k"><div class="no">08</div><span class="lbl">Film</span><span class="kr">소개 영상</span></div>
+   <div>
+    <h3>Motion + Visualization</h3>
+    <p>3ds Max 카메라 경로로 외관과 상업공간, 주거공간을 따라가는 프로젝트 소개 영상입니다. <span class="cap" style="margin-left:6px">Running time 02:47</span></p>
+    <video class="fig" controls controlslist="nodownload noremoteplayback" disablepictureinpicture preload="none" playsinline poster="img/poster.jpg" src="film.mp4"></video>
+   </div>
+  </div>
+ </div>
+</section>
+
+<hr class="wrap" style="max-width:calc(var(--w) - 2*clamp(20px,6vw,64px))">
+
+<!-- ABOUT -->
+<section id="about">
+ <div class="wrap about">
+  <div>
+   <div class="lbl">About</div>
+   <h2 style="margin-top:14px">Ideas become<br>spaces.</h2>
+   <p>공간의 구조를 이해하고 시각적으로 설득력 있게 표현하는 과정에 관심이 있습니다. CAD 도면과 3D 모델링을 기반으로 건축과 인테리어를 연결하는 작업을 이어갑니다.</p>
+  </div>
+  <div class="list">
+   <dl>
+    <div class="sel" data-g="ab"><dt class="cap">Name</dt><dd>박혜량 · Park Hye Ryang</dd></div>
+    <div class="sel" data-g="ab"><dt class="cap">Fields</dt><dd>건축 CAD 설계 지원 · SketchUp 모델링 · 건축 3D 시각화</dd></div>
+    <div class="sel" data-g="ab"><dt class="cap">Tools</dt><dd>AutoCAD · SketchUp · 3ds Max · Revit · Photoshop · Premiere Pro · Illustrator</dd></div>
+    <div class="sel" data-g="ab"><dt class="cap">Recognition</dt><dd>BIM 설계 과정 수강생 대표 우수상 · 2026.10</dd></div>
+    <div id="contact" class="sel" data-g="ab"><dt class="cap">Contact</dt><dd><a id="mail" href="#" data-e="bW9jLmxpYW1nQGtyYXAuZ25heXJleWg=">이메일 보기</a></dd></div>
+   </dl>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="wrap"><span class="cap">© 2026 Park Hye Ryang</span><a class="cap sel" data-g="ft" href="#top">Back to top ↑</a></div>
+</footer>
+
+<script>
+(()=>{
+ const $=id=>document.getElementById(id);
+ /* select effect: click keeps one item per group in the point colour */
+ document.addEventListener('click',e=>{
+  const el=e.target.closest('.sel');if(!el)return;
+  const g=el.dataset.g;
+  if(g)document.querySelectorAll('.sel[data-g="'+g+'"]').forEach(x=>{if(x!==el)x.classList.remove('on')});
+  el.classList.toggle('on',g==='nav'||!el.classList.contains('on'));
+  if(el.dataset.go)document.getElementById(el.dataset.go).scrollIntoView({behavior:'smooth'});
+ });
+ document.addEventListener('keydown',e=>{const el=e.target.closest&&e.target.closest('.sel[tabindex]');if(el&&(e.key==='Enter'||e.key===' ')){e.preventDefault();el.click()}});
+ /* nav follows the section in view */
+ const navs=[...document.querySelectorAll('nav a')];
+ const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){const id=en.target.id==='blend'?'work':en.target.id;navs.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+id))}}),{rootMargin:'-45% 0px -50% 0px'});
+ ['work','blend','about'].forEach(id=>io.observe($(id)));
+ /* email shown on demand */
+ const m=$('mail');try{const addr=atob(m.dataset.e).split('').reverse().join('');m.addEventListener('click',e=>{e.preventDefault();if(m.dataset.shown){location.href='mai'+'lto:'+addr}else{m.textContent=addr;m.dataset.shown=1}})}catch(e){}
+ /* presentation */
+ const N=47,pad=n=>String(n).padStart(2,'0');let p=1;
+ function go(n){p=(n-1+N)%N+1;$('deckImg').src='slides/'+pad(p)+'.jpg';$('deckImg').alt='BLEND 프레젠테이션 '+p+'페이지';$('pg').textContent=pad(p)+' / '+N;[p+1,p-1].forEach(k=>{if(k>=1&&k<=N){new Image().src='slides/'+pad(k)+'.jpg'}})}
+ $('prev').onclick=()=>go(p-1);$('next').onclick=()=>go(p+1);
+ addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('video'))return;const r=$('deckImg').getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;if(e.key==='ArrowRight')go(p+1);if(e.key==='ArrowLeft')go(p-1)});
+ /* keep pictures from being saved by right-click or drag */
+ document.addEventListener('contextmenu',e=>{if(e.target.closest('img,video'))e.preventDefault()});
+ document.addEventListener('dragstart',e=>{if(e.target.closest('img'))e.preventDefault()});
+})();
+</script>
+</body>
+</html>
