@@ -30,7 +30,7 @@ a{color:inherit;text-decoration:none}
 .desc{color:var(--sub);font-size:15px;line-height:1.75;max-width:34em}
 h1,h2,h3{font-family:var(--lat);font-weight:800;letter-spacing:.01em;line-height:1.1}
 
-/* point colour: hover everywhere; only the menu and the e-mail link also stay coloured once clicked */
+/* point colour + pointer only on things that move the page: menu, project row, scroll/top links, e-mail */
 .sel{cursor:pointer;transition:color .2s ease}
 .sel:hover,.sel:focus-visible,header .sel.on,#mail.on{color:var(--pt);outline:none}
 .sel:hover .cap,.sel:hover .kr,.sel:hover .pts,.sel:hover p,.sel:hover dd,.sel:hover td,.sel:hover h4,.sel:hover .no{color:var(--pt)}
@@ -98,7 +98,7 @@ hr{border:0;border-top:1px solid var(--line)}
 .idx td.no{font-family:var(--lat);font-weight:700;width:64px}
 .idx td.nm{font-family:var(--lat);font-weight:800;font-size:22px;letter-spacing:.02em}
 .idx tr.dim td{color:#999}
-.idx tr.dim:hover td{color:var(--pt)}
+
 
 /* project */
 .cover{margin-top:8px}
@@ -178,7 +178,7 @@ video{width:100%;aspect-ratio:16/9;background:#111}
 .tools{display:grid;grid-template-columns:repeat(3,1fr);gap:14px 12px;margin-top:10px}
 .tl{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:500;white-space:nowrap;letter-spacing:-.01em}
 .tl i{flex:none;display:grid;place-items:center;width:40px;height:40px;border:1.5px solid currentColor;font-style:normal;font-family:var(--lat);font-weight:800;font-size:11px;letter-spacing:.04em;transition:background .2s,color .2s}
-.tl:hover i{background:var(--pt);border-color:var(--pt);color:#fff}
+
 @media (max-width:420px){.tools{grid-template-columns:repeat(2,1fr)}}
 footer{padding:56px 0 64px}
 footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
@@ -227,7 +227,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
    <thead><tr><th>NO.</th><th>PROJECT</th><th>TYPE</th><th>SITE · YEAR</th><th>STATUS</th><th></th></tr></thead>
    <tbody>
     <tr class="sel" data-g="idx" data-go="blend" aria-controls="blend" aria-expanded="false" tabindex="0"><td class="no">01</td><td class="nm">BLEND</td><td>주상복합 10층</td><td>서울 가로수길 · 2026</td><td>완료</td><td class="go" data-open="CLOSE ↑" data-shut="VIEW ↓">VIEW ↓</td></tr>
-    <tr class="sel dim" data-g="idx" data-soon="1" tabindex="0"><td class="no">02</td><td class="nm">H HOUSE</td><td>2층 단독주택</td><td>—</td><td>준비 중</td><td class="go"></td></tr>
+    <tr class="dim"><td class="no">02</td><td class="nm">H HOUSE</td><td>2층 단독주택</td><td>—</td><td>준비 중</td><td class="go"></td></tr>
    </tbody>
   </table>
  </div>
@@ -245,12 +245,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
     <p>상업공간의 개방성이 만드는 도시의 활력과 주거공간의 독립성이 주는 평온함. 서로 다른 삶의 장면들이 경계를 유지하며 자연스럽게 연결되는 가로수길 주상복합 프로젝트입니다.</p>
    </div>
    <dl class="meta">
-    <div class="sel" data-g="meta"><dt class="cap">Location</dt><dd>서울 강남구 신사동 545 일대</dd></div>
-    <div class="sel" data-g="meta"><dt class="cap">Type</dt><dd>주상복합 · 지상 10층</dd></div>
-    <div class="sel" data-g="meta"><dt class="cap">Site Area</dt><dd>1,606.8 m² (약 486.1평)</dd></div>
-    <div class="sel" data-g="meta"><dt class="cap">Zoning</dt><dd>제2종일반주거지역</dd></div>
-    <div class="sel" data-g="meta" style="grid-column:1/-1"><dt class="cap">Team</dt><dd>3인 팀 프로젝트 · 팀장</dd></div>
-    <div style="grid-column:1/-1"><dt class="cap">Tools</dt><dd><div class="tools"><span class="tl sel" data-g="tl"><i>CAD</i>AutoCAD</span><span class="tl sel" data-g="tl"><i>SKP</i>SketchUp</span><span class="tl sel" data-g="tl"><i>3DS</i>3ds Max</span><span class="tl sel" data-g="tl"><i>PS</i>Photoshop</span><span class="tl sel" data-g="tl"><i>PR</i>Premiere Pro</span></div></dd></div>
+    <div ><dt class="cap">Location</dt><dd>서울 강남구 신사동 545 일대</dd></div>
+    <div ><dt class="cap">Type</dt><dd>주상복합 · 지상 10층</dd></div>
+    <div ><dt class="cap">Site Area</dt><dd>1,606.8 m² (약 486.1평)</dd></div>
+    <div ><dt class="cap">Zoning</dt><dd>제2종일반주거지역</dd></div>
+    <div style="grid-column:1/-1"><dt class="cap">Team</dt><dd>3인 팀 프로젝트 · 팀장</dd></div>
+    <div style="grid-column:1/-1"><dt class="cap">Tools</dt><dd><div class="tools"><span class="tl"><i>CAD</i>AutoCAD</span><span class="tl"><i>SKP</i>SketchUp</span><span class="tl"><i>3DS</i>3ds Max</span><span class="tl"><i>PS</i>Photoshop</span><span class="tl"><i>PR</i>Premiere Pro</span></div></dd></div>
    </dl>
   </div>
 
@@ -280,18 +280,18 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
    <div>
     <h3>경계는 지키고, 흐름은 잇는다.</h3>
     <p>1~3층은 거리와 이어지는 통창 중심의 상업층, 4~9층은 프라이버시를 우선한 주거층, 10층은 펜트하우스입니다. 상업과 주거의 동선을 분리하고 자연채광과 열린 조망을 확보했습니다.</p>
-    <div class="tags"><span class="sel" data-g="tag">BLEND</span><span class="sel" data-g="tag">LAYER</span><span class="sel" data-g="tag">WARM</span><span class="sel" data-g="tag">OPEN</span><span class="sel" data-g="tag">STREET</span><span class="sel" data-g="tag">PRIVATE</span></div>
+    <div class="tags"><span >BLEND</span><span >LAYER</span><span >WARM</span><span >OPEN</span><span >STREET</span><span >PRIVATE</span></div>
     <table class="stack" aria-label="층별 구성과 층고">
-     <tr class="sel" data-g="fl"><td class="f">10F</td><td>펜트하우스 · 2세대</td><td class="h">4,000</td><td class="m"></td></tr>
-     <tr class="sel" data-g="fl"><td class="f">9F</td><td>아파트</td><td class="h">3,500</td><td class="m"></td></tr>
-     <tr class="sel" data-g="fl"><td class="f">8F</td><td>아파트</td><td class="h">3,500</td><td class="m"></td></tr>
-     <tr class="sel" data-g="fl"><td class="f">7F</td><td>아파트</td><td class="h">3,500</td><td class="m">담당</td></tr>
-     <tr class="sel" data-g="fl"><td class="f">6F</td><td>아파트</td><td class="h">3,500</td><td class="m">담당</td></tr>
-     <tr class="sel" data-g="fl"><td class="f">5F</td><td>아파트</td><td class="h">3,500</td><td class="m"></td></tr>
-     <tr class="sel" data-g="fl"><td class="f">4F</td><td>아파트</td><td class="h">3,500</td><td class="m"></td></tr>
-     <tr class="sel c" data-g="fl"><td class="f">3F</td><td>피트니스 · 공유 오피스</td><td class="h">4,500</td><td class="m"></td></tr>
-     <tr class="sel c" data-g="fl"><td class="f">2F</td><td>미용실 · 가구 쇼룸</td><td class="h">4,500</td><td class="m">담당</td></tr>
-     <tr class="sel c" data-g="fl"><td class="f">1F</td><td>퍼퓸샵 · 편집샵 · 카페</td><td class="h">5,000</td><td class="m">담당</td></tr>
+     <tr ><td class="f">10F</td><td>펜트하우스 · 2세대</td><td class="h">4,000</td><td class="m"></td></tr>
+     <tr ><td class="f">9F</td><td>아파트</td><td class="h">3,500</td><td class="m"></td></tr>
+     <tr ><td class="f">8F</td><td>아파트</td><td class="h">3,500</td><td class="m"></td></tr>
+     <tr ><td class="f">7F</td><td>아파트</td><td class="h">3,500</td><td class="m">담당</td></tr>
+     <tr ><td class="f">6F</td><td>아파트</td><td class="h">3,500</td><td class="m">담당</td></tr>
+     <tr ><td class="f">5F</td><td>아파트</td><td class="h">3,500</td><td class="m"></td></tr>
+     <tr ><td class="f">4F</td><td>아파트</td><td class="h">3,500</td><td class="m"></td></tr>
+     <tr class="c"><td class="f">3F</td><td>피트니스 · 공유 오피스</td><td class="h">4,500</td><td class="m"></td></tr>
+     <tr class="c"><td class="f">2F</td><td>미용실 · 가구 쇼룸</td><td class="h">4,500</td><td class="m">담당</td></tr>
+     <tr class="c"><td class="f">1F</td><td>퍼퓸샵 · 편집샵 · 카페</td><td class="h">5,000</td><td class="m">담당</td></tr>
     </table>
     <p class="cap note">층고 (mm) · 담당 = 직접 설계한 층</p>
    </div>
@@ -343,12 +343,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
    <div>
     <h3>3인 팀 프로젝트 · 팀장</h3>
     <ul class="role">
-     <li class="sel" data-g="role"><span class="cap">Design</span>콘셉트 설정과 건축 외관 디자인</li>
-     <li class="sel" data-g="role"><span class="cap">Retail</span>1층 퍼퓸샵 · 2층 미용실 · 가구 쇼룸</li>
-     <li class="sel" data-g="role"><span class="cap">Living</span>6 · 7층 주거공간 설계</li>
-     <li class="sel" data-g="role"><span class="cap">Detail</span>10층 펜트하우스 설계 수정 및 마감재 선정</li>
-     <li class="sel" data-g="role"><span class="cap">Camera</span>3ds Max 카메라 내부(중간점) · 외부 동선</li>
-     <li class="sel" data-g="role"><span class="cap">Edit</span>Photoshop · Premiere Pro 이미지 · 영상 편집</li>
+     <li ><span class="cap">Design</span>콘셉트 설정과 건축 외관 디자인</li>
+     <li ><span class="cap">Retail</span>1층 퍼퓸샵 · 2층 미용실 · 가구 쇼룸</li>
+     <li ><span class="cap">Living</span>6 · 7층 주거공간 설계</li>
+     <li ><span class="cap">Detail</span>10층 펜트하우스 설계 수정 및 마감재 선정</li>
+     <li ><span class="cap">Camera</span>3ds Max 카메라 내부(중간점) · 외부 동선</li>
+     <li ><span class="cap">Edit</span>Photoshop · Premiere Pro 이미지 · 영상 편집</li>
     </ul>
    </div>
   </div>
@@ -385,27 +385,27 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   <div>
    <div class="lbl">About</div>
    <h2 style="margin-top:14px">Ideas become<br>spaces.</h2>
-   <div class="dir dir-l"><div class="d sel" data-g="dir"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="4" y="10" width="56" height="10"/><rect x="4" y="27" width="56" height="10"/><rect x="4" y="44" width="56" height="10"/></svg><span class="cap">Drawing</span><span class="kr">도면</span></div><div class="d sel" data-g="dir"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4a28 28 0 0 1 28 28H48a16 16 0 0 0-32 0H4A28 28 0 0 1 32 4z"/><path d="M32 30a28 28 0 0 1 28 28H48a16 16 0 0 0-32 0H4a28 28 0 0 1 28-28z"/></svg><span class="cap">Modeling</span><span class="kr">모델링</span></div><div class="d sel" data-g="dir"><svg viewBox="0 0 64 64" aria-hidden="true"><g transform="rotate(45 32 32)"><rect x="10" y="10" width="12" height="12"/><rect x="26" y="10" width="12" height="12"/><rect x="42" y="10" width="12" height="12"/><rect x="10" y="26" width="12" height="12"/><rect x="26" y="26" width="12" height="12"/><rect x="42" y="26" width="12" height="12"/><rect x="10" y="42" width="12" height="12"/><rect x="26" y="42" width="12" height="12"/><rect x="42" y="42" width="12" height="12"/></g></svg><span class="cap">Visualization</span><span class="kr">시각화</span></div></div>
+   <div class="dir dir-l"><div class="d"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="4" y="10" width="56" height="10"/><rect x="4" y="27" width="56" height="10"/><rect x="4" y="44" width="56" height="10"/></svg><span class="cap">Drawing</span><span class="kr">도면</span></div><div class="d"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4a28 28 0 0 1 28 28H48a16 16 0 0 0-32 0H4A28 28 0 0 1 32 4z"/><path d="M32 30a28 28 0 0 1 28 28H48a16 16 0 0 0-32 0H4a28 28 0 0 1 28-28z"/></svg><span class="cap">Modeling</span><span class="kr">모델링</span></div><div class="d"><svg viewBox="0 0 64 64" aria-hidden="true"><g transform="rotate(45 32 32)"><rect x="10" y="10" width="12" height="12"/><rect x="26" y="10" width="12" height="12"/><rect x="42" y="10" width="12" height="12"/><rect x="10" y="26" width="12" height="12"/><rect x="26" y="26" width="12" height="12"/><rect x="42" y="26" width="12" height="12"/><rect x="10" y="42" width="12" height="12"/><rect x="26" y="42" width="12" height="12"/><rect x="42" y="42" width="12" height="12"/></g></svg><span class="cap">Visualization</span><span class="kr">시각화</span></div></div>
   </div>
   <div class="list">
    <dl>
-    <div class="sel" data-g="ab"><dt class="cap">Name</dt><dd>박혜량 · Park Hye Ryang</dd></div>
-    <div><dt class="cap">Tools</dt><dd><div class="tools"><span class="tl sel" data-g="tl"><i>CAD</i>AutoCAD</span><span class="tl sel" data-g="tl"><i>SKP</i>SketchUp</span><span class="tl sel" data-g="tl"><i>3DS</i>3ds Max</span><span class="tl sel" data-g="tl"><i>RVT</i>Revit</span><span class="tl sel" data-g="tl"><i>PS</i>Photoshop</span><span class="tl sel" data-g="tl"><i>PR</i>Premiere Pro</span><span class="tl sel" data-g="tl"><i>AI</i>Illustrator</span></div></dd></div>
+    <div><dt class="cap">Name</dt><dd>박혜량 · Park Hye Ryang</dd></div>
+    <div><dt class="cap">Tools</dt><dd><div class="tools"><span class="tl"><i>CAD</i>AutoCAD</span><span class="tl"><i>SKP</i>SketchUp</span><span class="tl"><i>3DS</i>3ds Max</span><span class="tl"><i>RVT</i>Revit</span><span class="tl"><i>PS</i>Photoshop</span><span class="tl"><i>PR</i>Premiere Pro</span><span class="tl"><i>AI</i>Illustrator</span></div></dd></div>
     <div id="contact"><dt class="cap">Contact</dt><dd><p class="ctext">공간의 구조를 이해하고 시각적으로 설득력 있게 표현하는 과정에 관심이 있습니다. CAD 도면과 3D 모델링을 기반으로 건축과 인테리어를 연결하는 작업을 이어갑니다.</p><a id="mail" class="sel" data-g="ab" href="#" data-e="bW9jLmxpYW1nQGtyYXAuZ25heXJleWg=">이메일 보기 →</a></dd></div>
    </dl>
   </div>
   <div class="str">
    <div class="lbl">Strengths</div>
    <div class="grid">
-    <div class="it sel" data-g="str"><div class="no">01</div><h4>치수와 숫자를 끝까지 맞추는 꼼꼼함</h4><p class="pts">자금 업무를 맡아 억 단위 금액을 매일 다루며, 작은 오류도 지급 전에 찾아내는 습관을 길렀습니다. 그 꼼꼼함으로 이제는 도면의 치수까지 정확하게 맞추고 싶습니다.</p></div>
-    <div class="it sel" data-g="str"><div class="no">02</div><h4>디자인과 현장을 잇는 조율력</h4><p class="pts">영업지원 업무를 맡아 공장과 거래처 사이에서 생산·출하 일정과 납기를 조정하고 소통했습니다. 이 경험을 바탕으로 고객과 현장, 협력업체를 잇는 역할을 맡겠습니다.</p></div>
-    <div class="it sel" data-g="str"><div class="no">03</div><h4>빠르게 익혀 끝까지 구현하는 실행력</h4><p class="pts">BIM 프로젝트 5개월 과정에서 AutoCAD, SketchUp, 3ds Max, Revit 사용법을 익혀 포트폴리오 영상까지 직접 제작했습니다. 전산응용건축제도기능사·실내건축기능사 필기에 합격했고, 한양사이버대학교 건축디자인공학과 입학을 앞두고 있습니다.</p></div>
-    <div class="it sel" data-g="str"><div class="no">04</div><h4>전체를 보고 맞추는 팀 리딩</h4><p class="pts">3인 팀 프로젝트의 팀장으로 팀원들의 의견을 모아 회의를 이끌고, 서로 다른 공간을 하나의 건물로 맞추는 책임을 맡았습니다. 훈련 과정에서는 동기들과 부족한 부분을 함께 채우며 수강생 중 유일하게 우수상을 받았습니다.</p></div>
+    <div class="it"><div class="no">01</div><h4>치수와 숫자를 끝까지 맞추는 꼼꼼함</h4><p class="pts">자금 업무를 맡아 억 단위 금액을 매일 다루며, 작은 오류도 지급 전에 찾아내는 습관을 길렀습니다. 그 꼼꼼함으로 이제는 도면의 치수까지 정확하게 맞추고 싶습니다.</p></div>
+    <div class="it"><div class="no">02</div><h4>디자인과 현장을 잇는 조율력</h4><p class="pts">영업지원 업무를 맡아 공장과 거래처 사이에서 생산·출하 일정과 납기를 조정하고 소통했습니다. 이 경험을 바탕으로 고객과 현장, 협력업체를 잇는 역할을 맡겠습니다.</p></div>
+    <div class="it"><div class="no">03</div><h4>빠르게 익혀 끝까지 구현하는 실행력</h4><p class="pts">BIM 프로젝트 5개월 과정에서 AutoCAD, SketchUp, 3ds Max, Revit 사용법을 익혀 포트폴리오 영상까지 직접 제작했습니다. 전산응용건축제도기능사·실내건축기능사 필기에 합격했고, 한양사이버대학교 건축디자인공학과 입학을 앞두고 있습니다.</p></div>
+    <div class="it"><div class="no">04</div><h4>전체를 보고 맞추는 팀 리딩</h4><p class="pts">3인 팀 프로젝트의 팀장으로 팀원들의 의견을 모아 회의를 이끌고, 서로 다른 공간을 하나의 건물로 맞추는 책임을 맡았습니다. 훈련 과정에서는 동기들과 부족한 부분을 함께 채우며 수강생 중 유일하게 우수상을 받았습니다.</p></div>
    </div>
   </div>
   <div class="cred">
-   <div><div class="lbl">Certificates</div><table class="yl"><tr class="sel" data-g="ce"><td class="y">2026</td><td>전산응용건축제도기능사 (필기)</td></tr><tr class="sel" data-g="ce"><td class="y">2026</td><td>실내건축기능사 (필기)</td></tr><tr class="sel" data-g="ce"><td class="y">2026</td><td>컴퓨터활용능력 1급 (필기)</td></tr><tr class="sel" data-g="ce"><td class="y">2022</td><td>2종 보통 운전면허</td></tr><tr class="sel" data-g="ce"><td class="y">2017</td><td>그래픽기술자격(GTQ) 2급</td></tr><tr class="sel" data-g="ce"><td class="y">2017</td><td>컴퓨터활용능력 2급</td></tr><tr class="sel" data-g="ce"><td class="y">2017</td><td>ERP 회계 정보관리사 2급</td></tr><tr class="sel" data-g="ce"><td class="y">2016</td><td>정보기술자격(ITQ) OA마스터</td></tr><tr class="sel" data-g="ce"><td class="y">2015</td><td>MOS Master</td></tr><tr class="sel" data-g="ce"><td class="y">2015</td><td>워드프로세서 1급</td></tr></table></div>
-   <div><div class="lbl">Awards</div><table class="yl"><tr class="sel" data-g="aw"><td class="y">2026</td><td>우수상 (설계 과정 수강생 대표)<span class="org">KD아카데미</span></td></tr><tr class="sel" data-g="aw"><td class="y">2018</td><td>표창장<span class="org">KEB 하나은행</span></td></tr><tr class="sel" data-g="aw"><td class="y">2017</td><td>전국상업경진대회 취업설계 포트폴리오 동상<span class="org">서울특별시교육감</span></td></tr><tr class="sel" data-g="aw"><td class="y">2017</td><td>자기소개서 역량캠프 최우수상<span class="org">SR컨설팅</span></td></tr><tr class="sel" data-g="aw"><td class="y">2016</td><td>경찰서장상<span class="org">인천중부경찰서</span></td></tr></table></div>
+   <div><div class="lbl">Certificates</div><table class="yl"><tr ><td class="y">2026</td><td>전산응용건축제도기능사 (필기)</td></tr><tr ><td class="y">2026</td><td>실내건축기능사 (필기)</td></tr><tr ><td class="y">2026</td><td>컴퓨터활용능력 1급 (필기)</td></tr><tr ><td class="y">2022</td><td>2종 보통 운전면허</td></tr><tr ><td class="y">2017</td><td>그래픽기술자격(GTQ) 2급</td></tr><tr ><td class="y">2017</td><td>컴퓨터활용능력 2급</td></tr><tr ><td class="y">2017</td><td>ERP 회계 정보관리사 2급</td></tr><tr ><td class="y">2016</td><td>정보기술자격(ITQ) OA마스터</td></tr><tr ><td class="y">2015</td><td>MOS Master</td></tr><tr ><td class="y">2015</td><td>워드프로세서 1급</td></tr></table></div>
+   <div><div class="lbl">Awards</div><table class="yl"><tr ><td class="y">2026</td><td>우수상 (설계 과정 수강생 대표)<span class="org">KD아카데미</span></td></tr><tr ><td class="y">2018</td><td>표창장<span class="org">KEB 하나은행</span></td></tr><tr ><td class="y">2017</td><td>전국상업경진대회 취업설계 포트폴리오 동상<span class="org">서울특별시교육감</span></td></tr><tr ><td class="y">2017</td><td>자기소개서 역량캠프 최우수상<span class="org">SR컨설팅</span></td></tr><tr ><td class="y">2016</td><td>경찰서장상<span class="org">인천중부경찰서</span></td></tr></table></div>
   </div>
  </div>
 </section>
